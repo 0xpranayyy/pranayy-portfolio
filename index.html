@@ -1,0 +1,2855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="0xPranayy - Full Stack Web3 Developer Portfolio">
+<title>0xPranayy - Windows XP</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    user-select: none;
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f0f1a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Room/Desk Environment */
+.computer-setup {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: perspective(1000px) rotateX(2deg);
+}
+
+/* CRT Monitor */
+.crt-monitor {
+    position: relative;
+    background: linear-gradient(180deg, #d4d4d4 0%, #c0c0c0 20%, #a8a8a8 80%, #909090 100%);
+    border-radius: 20px 20px 10px 10px;
+    padding: 25px 30px 50px 30px;
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.5),
+        0 30px 60px rgba(0,0,0,0.3),
+        inset 0 2px 0 rgba(255,255,255,0.3),
+        inset 0 -5px 15px rgba(0,0,0,0.2);
+}
+
+/* Monitor inner bezel */
+.monitor-bezel {
+    position: relative;
+    background: linear-gradient(180deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+    border-radius: 15px;
+    padding: 12px;
+    box-shadow:
+        inset 0 0 20px rgba(0,0,0,0.8),
+        0 0 0 3px #333,
+        0 0 0 5px #555;
+}
+
+/* The actual screen */
+.crt-screen {
+    position: relative;
+    width: 75vw;
+    height: 70vh;
+    max-width: 1000px;
+    max-height: 600px;
+    min-width: 320px;
+    min-height: 240px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #000;
+    box-shadow:
+        inset 0 0 50px rgba(0,0,0,0.5),
+        0 0 2px rgba(100,200,255,0.5);
+    cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="19" viewBox="0 0 12 19"><path fill="white" stroke="black" d="M1,1 L1,16 L4,13 L6,18 L8,17 L6,12 L10,12 Z"/></svg>') 0 0, auto;
+}
+
+/* Scanlines */
+.crt-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1) 0px,
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Screen curve/glass effect */
+.crt-screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse 80% 50% at 50% 0%,
+        rgba(255,255,255,0.1) 0%,
+        transparent 50%
+    );
+    pointer-events: none;
+    z-index: 9998;
+    border-radius: 10px;
+}
+
+/* Monitor brand & controls panel */
+.monitor-controls {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+}
+
+.monitor-brand {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #666;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.3);
+    letter-spacing: 2px;
+}
+
+.monitor-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.monitor-btn {
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(180deg, #555 0%, #333 100%);
+    border-radius: 2px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.power-led {
+    width: 8px;
+    height: 8px;
+    background: #00ff00;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00;
+    animation: ledPulse 2s ease-in-out infinite;
+}
+
+@keyframes ledPulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00; }
+    50% { opacity: 0.8; box-shadow: 0 0 3px #00ff00, 0 0 6px #00ff00; }
+}
+
+/* Monitor stand */
+.monitor-stand {
+    width: 120px;
+    height: 20px;
+    background: linear-gradient(180deg, #a0a0a0 0%, #888 50%, #707070 100%);
+    border-radius: 0 0 5px 5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.monitor-base {
+    width: 200px;
+    height: 15px;
+    background: linear-gradient(180deg, #909090 0%, #707070 50%, #606060 100%);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    margin-top: -2px;
+}
+
+/* Desk surface reflection */
+.desk-surface {
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 50px;
+    background: linear-gradient(180deg, rgba(100,150,200,0.1) 0%, transparent 100%);
+    filter: blur(10px);
+}
+
+/* Full Desk Setup */
+.desk-setup {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* CPU Tower */
+.cpu-tower {
+    width: 80px;
+    height: 280px;
+    background: linear-gradient(90deg, #d0d0d0 0%, #e8e8e8 20%, #d0d0d0 100%);
+    border-radius: 5px;
+    position: relative;
+    box-shadow: 5px 10px 30px rgba(0,0,0,0.4);
+    flex-shrink: 0;
+}
+
+.cpu-tower::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 15px;
+    background: linear-gradient(180deg, #222 0%, #444 100%);
+    border-radius: 2px;
+}
+
+.cpu-tower::after {
+    content: '';
+    position: absolute;
+    top: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 8px;
+    background: linear-gradient(180deg, #222 0%, #333 100%);
+    border-radius: 2px;
+}
+
+.cpu-power-btn {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(180deg, #555 0%, #333 100%);
+    border-radius: 50%;
+    box-shadow: inset 0 2px 3px rgba(255,255,255,0.2);
+}
+
+.cpu-led {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background: #00ff00;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #00ff00;
+    animation: ledPulse 1s infinite;
+}
+
+.cpu-vents {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 100px;
+    background: repeating-linear-gradient(
+        0deg,
+        #bbb 0px,
+        #bbb 3px,
+        #999 3px,
+        #999 6px
+    );
+    border-radius: 3px;
+}
+
+/* Desktop Speakers */
+.speaker {
+    width: 45px;
+    height: 120px;
+    background: linear-gradient(90deg, #1a1a1a 0%, #333 50%, #1a1a1a 100%);
+    border-radius: 5px;
+    position: relative;
+    box-shadow: 3px 5px 15px rgba(0,0,0,0.4);
+    flex-shrink: 0;
+}
+
+.speaker::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, #444 0%, #222 60%, #111 100%);
+    border-radius: 50%;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.speaker::after {
+    content: '';
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(circle, #555 0%, #333 60%, #222 100%);
+    border-radius: 50%;
+}
+
+/* Keyboard */
+.keyboard {
+    width: 320px;
+    height: 90px;
+    background: linear-gradient(180deg, #e0e0e0 0%, #c8c8c8 50%, #b0b0b0 100%);
+    border-radius: 5px 5px 8px 8px;
+    padding: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.keyboard-keys {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 3px;
+    height: 100%;
+}
+
+.key {
+    background: linear-gradient(180deg, #fafafa 0%, #e0e0e0 100%);
+    border-radius: 3px;
+    box-shadow: 0 2px 0 #999, inset 0 1px 0 rgba(255,255,255,0.8);
+    font-size: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    font-family: Arial, sans-serif;
+}
+
+.key.space { grid-column: span 5; }
+.key.enter { grid-column: span 2; background: linear-gradient(180deg, #d0d0d0 0%, #b8b8b8 100%); }
+.key.shift { grid-column: span 2; }
+
+/* Mouse */
+.mouse-pad {
+    width: 80px;
+    height: 100px;
+    background: linear-gradient(135deg, #2a2a4a 0%, #1a1a2e 100%);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+
+.mouse {
+    width: 35px;
+    height: 55px;
+    background: linear-gradient(180deg, #e8e8e8 0%, #d0d0d0 50%, #c0c0c0 100%);
+    border-radius: 15px 15px 20px 20px;
+    position: relative;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.3);
+}
+
+.mouse::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 20px;
+    background: #999;
+}
+
+.mouse::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 10px;
+    background: linear-gradient(180deg, #bbb 0%, #999 100%);
+    border-radius: 3px;
+}
+
+.mouse-cable {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 25px;
+    background: #666;
+    border-radius: 2px;
+}
+
+/* Clippy */
+.clippy {
+    position: absolute;
+    bottom: 60px;
+    right: 20px;
+    width: 80px;
+    height: 100px;
+    z-index: 9990;
+    cursor: pointer;
+    animation: clippyBounce 3s ease-in-out infinite;
+    display: none;
+}
+
+.clippy.active { display: block; }
+
+.clippy-body {
+    font-size: 60px;
+    filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.3));
+    animation: clippyWiggle 2s ease-in-out infinite;
+}
+
+.clippy-bubble {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    background: #ffffcc;
+    border: 2px solid #333;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 11px;
+    width: 180px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+.clippy-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 20px;
+    border: 5px solid transparent;
+    border-top-color: #ffffcc;
+}
+
+@keyframes clippyBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes clippyWiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+/* BSOD */
+.bsod {
+    position: absolute;
+    inset: 0;
+    background: #0000aa;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    font-family: 'Courier New', monospace;
+    color: #fff;
+    padding: 40px;
+    text-align: center;
+}
+
+.bsod.active { display: flex; }
+
+.bsod-title {
+    background: #aaa;
+    color: #0000aa;
+    padding: 2px 10px;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.bsod-text {
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+/* Context Menu */
+.context-menu {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #888;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    min-width: 150px;
+    z-index: 99998;
+    display: none;
+    font-size: 11px;
+}
+
+.context-menu.active { display: block; }
+
+.context-item {
+    padding: 5px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.context-item:hover { background: #0a246a; color: #fff; }
+.context-divider { height: 1px; background: #ccc; margin: 3px 0; }
+
+/* Minesweeper */
+.minesweeper-game {
+    background: #c0c0c0;
+    padding: 5px;
+}
+
+.mine-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #c0c0c0;
+    border: 2px inset #fff;
+    padding: 5px;
+    margin-bottom: 5px;
+}
+
+.mine-counter {
+    background: #000;
+    color: #f00;
+    font-family: 'Courier New', monospace;
+    font-size: 20px;
+    padding: 2px 5px;
+    font-weight: bold;
+}
+
+.mine-face {
+    width: 30px;
+    height: 30px;
+    background: #c0c0c0;
+    border: 2px outset #fff;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mine-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 20px);
+    gap: 1px;
+    background: #808080;
+    border: 2px inset #fff;
+    padding: 1px;
+}
+
+.mine-cell {
+    width: 20px;
+    height: 20px;
+    background: #c0c0c0;
+    border: 2px outset #fff;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+.mine-cell.revealed {
+    border: 1px solid #808080;
+    background: #c0c0c0;
+}
+
+.mine-cell.mine { background: #ff0000; }
+.mine-cell[data-num="1"] { color: #0000ff; }
+.mine-cell[data-num="2"] { color: #008000; }
+.mine-cell[data-num="3"] { color: #ff0000; }
+.mine-cell[data-num="4"] { color: #000080; }
+
+/* Calculator */
+.calc-display {
+    background: #c8e6c8;
+    border: 2px inset #808080;
+    padding: 5px 10px;
+    text-align: right;
+    font-family: 'Courier New', monospace;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+}
+
+.calc-btn {
+    padding: 8px;
+    background: #d4d0c8;
+    border: 2px outset #fff;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+.calc-btn:active { border-style: inset; }
+.calc-btn.op { background: #e6e6e6; }
+.calc-btn.eq { background: #c0c0c0; }
+
+/* System Tray */
+.system-tray {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px;
+    height: 100%;
+    border-left: 1px solid #1a3f7a;
+}
+
+.tray-icon {
+    font-size: 12px;
+    cursor: pointer;
+    opacity: 0.9;
+}
+
+.tray-icon:hover { opacity: 1; }
+
+/* Notepad */
+.notepad-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.notepad-menu {
+    display: flex;
+    gap: 15px;
+    padding: 2px 5px;
+    background: #f0f0f0;
+    border-bottom: 1px solid #ccc;
+    font-size: 11px;
+}
+
+.notepad-menu span { cursor: pointer; }
+.notepad-menu span:hover { text-decoration: underline; }
+
+.notepad-textarea {
+    flex: 1;
+    border: none;
+    padding: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    resize: none;
+    outline: none;
+}
+
+/* Screen content wrapper */
+.screen-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Boot Screen */
+.boot-screen {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: bootFade 0.5s ease 2.8s forwards;
+}
+
+@keyframes bootFade {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+.boot-content { text-align: center; }
+
+.windows-logo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+    justify-content: center;
+}
+
+.logo-squares {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    transform: rotate(-10deg);
+}
+
+.sq { width: 24px; height: 24px; border-radius: 2px; }
+.sq.red { background: linear-gradient(135deg, #f65314, #ff8c00); }
+.sq.green { background: linear-gradient(135deg, #7cbb00, #9acd32); }
+.sq.blue { background: linear-gradient(135deg, #00a1f1, #1e90ff); }
+.sq.yellow { background: linear-gradient(135deg, #ffbb00, #ffd700); }
+
+.logo-text { display: flex; flex-direction: column; text-align: left; }
+.microsoft { font-size: 14px; color: #999; letter-spacing: 2px; }
+.windows-xp { font-size: 36px; font-weight: bold; color: #fff; font-style: italic; }
+.windows-xp sup { font-size: 14px; color: #ff9500; }
+
+.loading-bar {
+    width: 200px;
+    height: 20px;
+    background: #1a1a2e;
+    border: 2px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.loading-progress {
+    height: 100%;
+    width: 0;
+    background: repeating-linear-gradient(90deg, #0078d4 0px, #0078d4 8px, #00a0e4 8px, #00a0e4 16px);
+    animation: loadingAnim 2.5s ease forwards, loadingShine 0.3s linear infinite;
+}
+
+@keyframes loadingAnim { 0% { width: 0; } 100% { width: 100%; } }
+@keyframes loadingShine { from { background-position: 0 0; } to { background-position: 16px 0; } }
+
+/* Desktop - Bliss Wallpaper */
+.desktop {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    inset: 0;
+    padding: 8px;
+    background: url('data:image/jpeg;base64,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') center/cover no-repeat;
+    overflow: hidden;
+}
+
+/* Bliss wallpaper glow effect */
+.desktop::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse 100% 80% at 60% 45%, rgba(255,255,255,0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* Desktop Icons */
+.desktop-icons {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 4px;
+    height: calc(100vh - 56px);
+    align-content: flex-start;
+    padding: 4px;
+}
+
+.desktop-icon {
+    width: 74px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    border-radius: 3px;
+    border: 1px solid transparent;
+}
+
+.desktop-icon:hover { background: rgba(255, 255, 255, 0.15); }
+.desktop-icon.selected { background: rgba(0, 0, 180, 0.4); border-color: rgba(0, 0, 180, 0.6); }
+
+.desktop-icon span {
+    font-size: 11px;
+    color: #fff;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9), 0 0 4px rgba(0,0,0,0.5);
+    word-wrap: break-word;
+    line-height: 1.2;
+}
+
+.icon-img {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.4));
+}
+
+/* Pulse Logo */
+.pulse-logo-icon {
+    width: 48px;
+    height: 48px;
+    display: block;
+    background: url('data:image/png;base64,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') center/contain no-repeat;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.pulse-logo {
+    width: 48px;
+    height: 48px;
+    display: block;
+    background: url('data:image/png;base64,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') center/contain no-repeat;
+    border-radius: 12px;
+}
+
+/* Window Styles */
+.window {
+    position: absolute;
+    min-width: 350px;
+    min-height: 250px;
+    width: 520px;
+    background: #ece9d8;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(0,0,0,0.1),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+}
+
+.window.maximized {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: calc(100vh - 36px) !important;
+    border-radius: 0;
+}
+
+.window-titlebar {
+    background: linear-gradient(180deg,
+        #0a246a 0%, #0f4fba 8%, #3b94ff 15%, #2a7de1 25%,
+        #1666c5 35%, #0f5dba 50%, #0c4da0 70%, #0a4593 100%);
+    color: #fff;
+    padding: 3px 5px 4px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+    border-radius: 8px 8px 0 0;
+}
+
+.window.inactive .window-titlebar {
+    background: linear-gradient(180deg, #7a96c4 0%, #8facd4 50%, #7996c0 100%);
+}
+
+.window-title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+.title-icon { width: 16px; height: 16px; font-size: 14px; }
+
+.window-controls { display: flex; gap: 2px; }
+
+.win-btn {
+    width: 21px;
+    height: 21px;
+    border: none;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Webdings', sans-serif;
+}
+
+.win-btn.minimize {
+    background: linear-gradient(180deg, #3c8cff 0%, #1a68cc 40%, #1560c0 60%, #1256b0 100%);
+    color: #fff;
+    border: 1px solid #0c3d7c;
+    box-shadow: inset 1px 1px 0 rgba(255,255,255,0.3);
+}
+
+.win-btn.maximize {
+    background: linear-gradient(180deg, #3c8cff 0%, #1a68cc 40%, #1560c0 60%, #1256b0 100%);
+    color: #fff;
+    border: 1px solid #0c3d7c;
+    box-shadow: inset 1px 1px 0 rgba(255,255,255,0.3);
+}
+
+.win-btn.close {
+    background: linear-gradient(180deg, #e49c8c 0%, #c24b3a 40%, #b33a2a 60%, #9c2a1a 100%);
+    color: #fff;
+    border: 1px solid #5c1a10;
+    box-shadow: inset 1px 1px 0 rgba(255,255,255,0.3);
+}
+
+.win-btn:hover { filter: brightness(1.15); }
+.win-btn:active { filter: brightness(0.9); box-shadow: inset 1px 1px 2px rgba(0,0,0,0.3); }
+
+.window-menubar {
+    background: #ece9d8;
+    padding: 2px 4px;
+    border-bottom: 1px solid #aaa;
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+}
+
+.window-menubar span { padding: 2px 4px; }
+.window-menubar span:hover { background: #316ac5; color: #fff; }
+
+.window-toolbar {
+    background: linear-gradient(180deg, #fafafa, #e8e6d8);
+    padding: 3px 4px;
+    border-bottom: 1px solid #aaa;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.toolbar-btn {
+    padding: 2px 6px;
+    background: linear-gradient(180deg, #fff, #e8e6d8);
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.toolbar-btn:hover { background: linear-gradient(180deg, #e8f4fc, #cce4f7); border-color: #7eb4ea; }
+
+.address-bar {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #7f9db9;
+    padding: 2px 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    border-radius: 0;
+}
+
+.window-content {
+    background: #fff;
+    padding: 12px;
+    height: calc(100% - 70px);
+    overflow: auto;
+}
+
+.window-statusbar {
+    background: linear-gradient(180deg, #ece9d8, #d8d4c4);
+    padding: 2px 6px;
+    border-top: 1px solid #fff;
+    font-size: 11px;
+    color: #444;
+    display: flex;
+    gap: 12px;
+}
+
+/* Scrollbar XP Style */
+.window-content::-webkit-scrollbar { width: 17px; }
+.window-content::-webkit-scrollbar-track { background: #f1efe2; border-left: 1px solid #ddd; }
+.window-content::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #ece9d8 0%, #d4d0c0 50%, #ece9d8 100%);
+    border: 1px solid #888;
+    border-radius: 0;
+}
+.window-content::-webkit-scrollbar-button {
+    background: linear-gradient(180deg, #f4f2e8, #d8d4c4);
+    border: 1px solid #888;
+    height: 17px;
+}
+
+/* About Content */
+.about-header {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.avatar-box {
+    width: 72px;
+    height: 72px;
+    border: 2px solid #0078d7;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px #fff, 0 0 0 2px #0078d7;
+}
+
+.avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0078d7, #00bcf2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.about-info h1 { font-size: 16px; color: #0066cc; margin-bottom: 2px; }
+.tagline { color: #666; font-style: italic; font-size: 11px; }
+
+.about-details {
+    background: linear-gradient(180deg, #f8f8f6 0%, #f0f0ec 100%);
+    padding: 10px;
+    border: 1px solid #d4d0c4;
+    margin-bottom: 12px;
+    font-size: 11px;
+}
+
+.info-row { display: flex; padding: 3px 0; border-bottom: 1px dotted #ccc; }
+.info-row:last-child { border-bottom: none; }
+.info-row .label { width: 130px; color: #333; font-weight: bold; }
+.info-row .value { color: #444; }
+.info-row .highlight { color: #0066cc; font-weight: bold; }
+
+.about-bio { margin-bottom: 12px; line-height: 1.5; color: #333; font-size: 11px; }
+
+.xp-button-row { display: flex; gap: 6px; justify-content: flex-end; }
+
+.xp-button {
+    padding: 4px 16px;
+    background: linear-gradient(180deg, #fff 0%, #ece9d8 45%, #d8d0c4 100%);
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    font-size: 11px;
+    cursor: pointer;
+    box-shadow: 0 0 0 1px #fff inset;
+}
+
+.xp-button:hover { background: linear-gradient(180deg, #fff 0%, #e8f4fc 45%, #cce4f7 100%); border-color: #0066cc; }
+.xp-button:focus { outline: 1px dotted #000; outline-offset: -4px; }
+
+/* Explorer */
+.window-content.explorer { display: flex; padding: 0; gap: 0; }
+
+.explorer-sidebar {
+    width: 170px;
+    background: linear-gradient(180deg, #6b9be8 0%, #5088d8 50%, #4080d0 100%);
+    padding: 8px;
+    border-right: 1px solid #4668b2;
+    flex-shrink: 0;
+}
+
+.sidebar-section {
+    background: linear-gradient(180deg, #fff 0%, #f8f8f6 100%);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.sidebar-section h4 { font-size: 11px; color: #215dc6; margin-bottom: 6px; font-weight: bold; }
+.sidebar-section ul { list-style: none; font-size: 11px; }
+.sidebar-section li { padding: 2px 0; color: #0066cc; cursor: pointer; }
+.sidebar-section li:hover { text-decoration: underline; }
+
+.explorer-main { flex: 1; padding: 8px; background: #fff; overflow: auto; }
+
+.file-item {
+    display: flex;
+    gap: 10px;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    margin-bottom: 2px;
+    cursor: pointer;
+    align-items: center;
+}
+
+.file-item:hover { background: #e8f4fc; border-color: #cce4f7; }
+.file-item.selected { background: #316ac5; border-color: #1a4a90; }
+.file-item.selected * { color: #fff !important; }
+
+.file-icon { width: 32px; height: 32px; font-size: 24px; text-align: center; }
+.file-info { display: flex; flex-direction: column; gap: 1px; }
+.file-name { font-weight: bold; font-size: 11px; color: #000; }
+.file-desc { font-size: 10px; color: #666; }
+.file-tags { font-size: 10px; color: #0066cc; }
+
+/* Notepad */
+.notepad-content { height: 100%; overflow: auto; padding: 0 !important; background: #fff; }
+.notepad-content pre {
+    font-family: 'Lucida Console', 'Consolas', monospace;
+    font-size: 11px;
+    line-height: 1.35;
+    padding: 4px 6px;
+    white-space: pre;
+    color: #000;
+    margin: 0;
+}
+
+/* Email */
+.email-compose { border: 1px solid #7f9db9; background: #fff; margin-bottom: 12px; }
+.email-field { display: flex; align-items: center; padding: 3px 6px; border-bottom: 1px solid #ddd; background: #f8f8f6; }
+.email-field label { width: 50px; font-size: 11px; font-weight: bold; color: #333; }
+.email-field input { flex: 1; border: 1px solid #7f9db9; background: #fff; padding: 3px; font-size: 11px; font-family: inherit; }
+.email-body textarea { width: 100%; height: 70px; border: none; padding: 6px; font-size: 11px; font-family: inherit; resize: none; }
+
+.contact-links h3 { font-size: 11px; margin-bottom: 8px; color: #003399; }
+
+.social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+.social-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    background: linear-gradient(180deg, #fff 0%, #ece9d8 100%);
+    border: 1px solid #7f9db9;
+    border-radius: 3px;
+    text-decoration: none;
+    color: #000;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.social-item:hover { background: linear-gradient(180deg, #e8f4fc 0%, #cce4f7 100%); border-color: #0078d7; }
+
+.social-icon {
+    width: 18px; height: 18px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #0078d7, #0066cc);
+    color: #fff; border-radius: 2px;
+    font-weight: bold; font-size: 10px;
+}
+
+/* IE Window */
+.ambassador-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    border: 2px solid #4caf50;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.badge-star { font-size: 36px; }
+.badge-title { font-size: 11px; color: #2e7d32; text-transform: uppercase; letter-spacing: 1px; display: block; }
+.badge-brand { font-size: 24px; font-weight: bold; color: #1b5e20; letter-spacing: 2px; display: block; }
+
+.ie-section { margin-bottom: 14px; }
+.ie-section h2 { font-size: 13px; color: #0066cc; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #ccc; }
+.ie-section p { font-size: 11px; line-height: 1.5; color: #333; }
+
+.activities-list { list-style: none; font-size: 11px; }
+.activities-list li { padding: 3px 0; color: #333; }
+
+.ie-stats { display: flex; gap: 16px; padding: 12px; background: linear-gradient(180deg, #f8f8f6 0%, #ece9d8 100%); border-radius: 6px; border: 1px solid #ddd; }
+.ie-stat { text-align: center; flex: 1; }
+.ie-stat .stat-num { display: block; font-size: 22px; font-weight: bold; color: #0066cc; }
+.ie-stat .stat-label { font-size: 10px; color: #666; }
+
+.go-btn {
+    padding: 2px 10px;
+    background: linear-gradient(180deg, #fff, #e8e6d8);
+    border: 1px solid #7f9db9;
+    border-radius: 0;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* My Computer Window */
+.computer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 8px;
+}
+
+.drive-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    text-align: center;
+}
+
+.drive-item:hover { background: #e8f4fc; border-color: #cce4f7; }
+.drive-item .drive-icon { font-size: 40px; margin-bottom: 4px; }
+.drive-item .drive-label { font-size: 11px; color: #000; }
+.drive-item .drive-info { font-size: 9px; color: #666; }
+
+.section-header {
+    font-size: 11px;
+    color: #215dc6;
+    font-weight: bold;
+    padding: 6px 0;
+    border-bottom: 1px solid #ddd;
+    margin: 12px 0 8px 0;
+}
+
+.section-header:first-child { margin-top: 0; }
+
+/* Taskbar */
+.taskbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    background: linear-gradient(180deg,
+        #245edc 0%, #3a8ee6 3%, #3280dc 6%, #1d5fc0 45%, #1556b0 55%, #154faa 100%);
+    display: flex;
+    align-items: center;
+    padding: 0 2px;
+    z-index: 1000;
+    box-shadow: 0 -1px 0 #1941a5;
+}
+
+.start-button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px 2px 6px;
+    background: linear-gradient(180deg, #3c9a3c 0%, #328c32 20%, #2a7c2a 50%, #237023 80%, #1c601c 100%);
+    border: none;
+    border-radius: 0 10px 10px 0;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    font-style: italic;
+    cursor: pointer;
+    height: 30px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -1px 0 rgba(0,0,0,0.2), 1px 0 0 #1a5a1a;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+}
+
+.start-button:hover { background: linear-gradient(180deg, #4caa4c 0%, #3c9a3c 20%, #328c32 50%, #2a7c2a 80%, #237023 100%); }
+.start-button:active { background: linear-gradient(180deg, #2a7c2a 0%, #237023 50%, #1c601c 100%); }
+
+.start-icon { font-size: 18px; }
+
+.quick-launch {
+    display: flex;
+    gap: 2px;
+    padding: 0 6px;
+    border-right: 1px solid #1556b0;
+    border-left: 1px solid #3a8ee6;
+    margin-left: 2px;
+    height: 28px;
+    align-items: center;
+}
+
+.quick-launch-btn {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 3px;
+    border: 1px solid transparent;
+}
+
+.quick-launch-btn:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); }
+
+.taskbar-items {
+    flex: 1;
+    display: flex;
+    gap: 2px;
+    padding: 0 4px;
+    overflow-x: auto;
+    height: 28px;
+    align-items: center;
+}
+
+.taskbar-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    background: linear-gradient(180deg, #3c8cdc 0%, #2470bc 40%, #1e60a8 60%, #185090 100%);
+    border: 1px solid #1546a0;
+    border-radius: 3px;
+    color: #fff;
+    font-size: 11px;
+    cursor: pointer;
+    max-width: 160px;
+    min-width: 100px;
+    height: 24px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.taskbar-item:hover { background: linear-gradient(180deg, #4c9cec 0%, #3480cc 40%, #2870b8 60%, #2060a0 100%); }
+.taskbar-item.active {
+    background: linear-gradient(180deg, #1e60a8 0%, #185090 40%, #144080 60%, #103060 100%);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.system-tray {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 8px;
+    height: 100%;
+    background: linear-gradient(180deg, #1670c8 0%, #0c5eb8 50%, #0856a8 100%);
+    border-left: 1px solid #0a4a8a;
+}
+
+.tray-icons { display: flex; gap: 3px; font-size: 14px; padding: 2px; }
+.tray-icon { cursor: pointer; filter: drop-shadow(1px 1px 0 rgba(0,0,0,0.2)); }
+
+.clock {
+    font-size: 11px;
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+    padding-left: 6px;
+}
+
+/* Start Menu */
+.start-menu {
+    position: absolute;
+    bottom: 36px;
+    left: 0;
+    width: 380px;
+    background: #fff;
+    border: 2px solid #2060a8;
+    border-radius: 6px 6px 0 0;
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.35);
+    display: none;
+    z-index: 1001;
+    overflow: hidden;
+}
+
+.start-menu.active { display: block; }
+
+.start-header {
+    background: linear-gradient(180deg, #2878cc 0%, #1a68bc 50%, #1460b4 100%);
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-avatar {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #fff, #e8e8e8);
+    border: 2px solid #fff;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+    color: #1460b4;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.user-name { color: #fff; font-size: 13px; font-weight: bold; text-shadow: 1px 1px 1px rgba(0,0,0,0.3); }
+
+.start-content { display: flex; height: 300px; }
+
+.start-left {
+    flex: 1;
+    background: #fff;
+    padding: 4px 0;
+    border-right: 1px solid #d4d0c4;
+}
+
+.start-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.start-item:hover { background: #2878cc; color: #fff; }
+.start-item .arrow { margin-left: auto; font-size: 10px; }
+.start-icon { width: 24px; height: 24px; font-size: 18px; text-align: center; }
+
+.start-divider { height: 1px; background: linear-gradient(90deg, transparent, #d4d0c4, transparent); margin: 4px 8px; }
+
+.start-right {
+    width: 150px;
+    background: linear-gradient(180deg, #d3e5fa 0%, #b8d4f0 100%);
+    padding: 4px 0;
+}
+
+.start-item-right {
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #003;
+}
+
+.start-item-right:hover { background: #2878cc; color: #fff; }
+
+.start-footer {
+    background: linear-gradient(180deg, #2878cc 0%, #1a68bc 50%, #1460b4 100%);
+    padding: 6px 10px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.start-footer-btn {
+    padding: 3px 12px;
+    background: linear-gradient(180deg, #fff 0%, #e8e6d8 100%);
+    border: 1px solid #0c4080;
+    border-radius: 3px;
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.start-footer-btn:hover { background: linear-gradient(180deg, #fff 0%, #ffe8d8 100%); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .window { width: 95vw !important; min-width: unset; left: 2.5vw !important; }
+    .start-menu { width: 100%; border-radius: 0; }
+    .explorer-sidebar { display: none; }
+    .social-grid { grid-template-columns: repeat(2, 1fr); }
+    .desktop-icons { flex-direction: row; flex-wrap: wrap; height: auto; }
+    .quick-launch { display: none; }
+}
+
+.window.dragging { opacity: 0.95; }
+.window.focused { z-index: 100; }
+
+/* Error Dialog */
+.error-dialog {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ece9d8;
+    border: 2px solid #0c4080;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.4);
+    z-index: 2000;
+    display: none;
+    min-width: 340px;
+}
+
+.error-dialog .window-titlebar {
+    padding: 3px 5px;
+    border-radius: 6px 6px 0 0;
+}
+
+.error-content {
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.error-icon { font-size: 40px; }
+.error-text { font-size: 11px; line-height: 1.5; }
+.error-buttons { padding: 8px 16px 16px; text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- Full Desk Setup -->
+<div class="desk-setup">
+    <!-- Left Speaker -->
+    <div class="speaker"></div>
+
+    <!-- Main Computer Area -->
+    <div class="computer-setup">
+    <div class="crt-monitor">
+        <div class="monitor-bezel">
+            <div class="crt-screen">
+                <div class="screen-content">
+
+<!-- Boot Screen -->
+<div class="boot-screen" id="bootScreen">
+    <div class="boot-content">
+        <div class="windows-logo">
+            <div class="logo-squares">
+                <span class="sq red"></span>
+                <span class="sq green"></span>
+                <span class="sq blue"></span>
+                <span class="sq yellow"></span>
+            </div>
+            <div class="logo-text">
+                <span class="microsoft">Microsoft</span>
+                <span class="windows-xp">Windows<sup>XP</sup></span>
+            </div>
+        </div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Desktop -->
+<div class="desktop" id="desktop">
+    <!-- Desktop Icons -->
+    <div class="desktop-icons">
+        <div class="desktop-icon" data-window="computer">
+            <div class="icon-img">🖥️</div>
+            <span>My Computer</span>
+        </div>
+        <div class="desktop-icon" data-window="about">
+            <div class="icon-img">👤</div>
+            <span>About Me</span>
+        </div>
+        <div class="desktop-icon" data-window="projects">
+            <div class="icon-img">📁</div>
+            <span>My Projects</span>
+        </div>
+        <div class="desktop-icon" data-window="skills">
+            <div class="icon-img">📝</div>
+            <span>Skills.txt</span>
+        </div>
+        <div class="desktop-icon" data-window="experience">
+            <div class="icon-img">💼</div>
+            <span>Experience</span>
+        </div>
+        <div class="desktop-icon" data-window="contact">
+            <div class="icon-img">📧</div>
+            <span>Contact</span>
+        </div>
+        <div class="desktop-icon" data-window="pulse">
+            <div class="icon-img pulse-logo-icon"></div>
+            <span>Pulse</span>
+        </div>
+        <div class="desktop-icon" data-window="irys">
+            <div class="icon-img">🌐</div>
+            <span>Partnerships</span>
+        </div>
+        <div class="desktop-icon">
+            <div class="icon-img">📂</div>
+            <span>My Documents</span>
+        </div>
+        <div class="desktop-icon">
+            <div class="icon-img">🌍</div>
+            <span>Internet Explorer</span>
+        </div>
+        <div class="desktop-icon recycle-bin">
+            <div class="icon-img">🗑️</div>
+            <span>Recycle Bin</span>
+        </div>
+        <div class="desktop-icon" data-window="minesweeper">
+            <div class="icon-img">💣</div>
+            <span>Minesweeper</span>
+        </div>
+        <div class="desktop-icon" data-window="calculator">
+            <div class="icon-img">🧮</div>
+            <span>Calculator</span>
+        </div>
+        <div class="desktop-icon" data-window="notepad">
+            <div class="icon-img">📝</div>
+            <span>Notepad</span>
+        </div>
+    </div>
+
+    <!-- Clippy Assistant -->
+    <div class="clippy" id="clippy">
+        <div class="clippy-bubble" id="clippyBubble">
+            👋 Hi! I'm Clippy! It looks like you're viewing 0xPranayy's portfolio. Need help finding something?
+            <br><br>
+            <small style="color:#666">Click me to dismiss!</small>
+        </div>
+        <div class="clippy-body">📎</div>
+    </div>
+
+    <!-- BSOD Easter Egg -->
+    <div class="bsod" id="bsod">
+        <div class="bsod-title">Windows</div>
+        <div class="bsod-text">
+            A problem has been detected and Windows has been shut down to prevent damage to your computer.
+            <br><br>
+            PORTFOLIO_EXCEPTION_NOT_HANDLED
+            <br><br>
+            If this is the first time you've seen this stop error screen, just kidding! 😄
+            <br><br>
+            Technical information:
+            <br>
+            *** STOP: 0x0000007E (0xPRANAYY, 0xWEB3DEV, 0xPULSE, 0xIRYS)
+            <br><br>
+            Click anywhere to restart...
+        </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div class="context-menu" id="contextMenu">
+        <div class="context-item" onclick="location.reload()">🔄 Refresh</div>
+        <div class="context-divider"></div>
+        <div class="context-item" onclick="openWindow('about')">👤 About Me</div>
+        <div class="context-item" onclick="openWindow('projects')">📁 My Projects</div>
+        <div class="context-item" onclick="openWindow('contact')">📧 Contact</div>
+        <div class="context-divider"></div>
+        <div class="context-item" onclick="toggleClippy()">📎 Toggle Clippy</div>
+        <div class="context-item" onclick="triggerBSOD()">💀 Easter Egg</div>
+        <div class="context-divider"></div>
+        <div class="context-item">⚙️ Properties</div>
+    </div>
+
+    <!-- My Computer Window -->
+    <div class="window" id="window-computer" style="top: 40px; left: 80px; display: none; width: 560px;">
+        <div class="window-titlebar">
+            <div class="window-title"><div class="title-icon">🖥️</div><span>My Computer</span></div>
+            <div class="window-controls">
+                <button class="win-btn minimize">_</button>
+                <button class="win-btn maximize">☐</button>
+                <button class="win-btn close">✕</button>
+            </div>
+        </div>
+        <div class="window-toolbar">
+            <button class="toolbar-btn">← Back</button>
+            <button class="toolbar-btn">🔍 Search</button>
+            <button class="toolbar-btn">📁 Folders</button>
+            <div class="address-bar"><span>📍</span><span>My Computer</span></div>
+        </div>
+        <div class="window-content explorer">
+            <div class="explorer-sidebar">
+                <div class="sidebar-section">
+                    <h4>🔧 System Tasks</h4>
+                    <ul>
+                        <li>View system info</li>
+                        <li>Add/remove programs</li>
+                        <li>Change a setting</li>
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h4>📍 Other Places</h4>
+                    <ul>
+                        <li>My Network Places</li>
+                        <li>My Documents</li>
+                        <li>Control Panel</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="explorer-main">
+                <div class="section-header">Hard Disk Drives</div>
+                <div class="computer-grid">
+                    <div class="drive-item">
+                        <div class="drive-icon">💾</div>
+                        <div class="drive-label">Local Disk (C:)</div>
+                        <div class="drive-info">137 GB free</div>
+                    </div>
+                    <div class="drive-item">
+                        <div class="drive-icon">💿</div>
+                        <div class="drive-label">Projects (D:)</div>
+                        <div class="drive-info">50+ dApps</div>
+                    </div>
+                </div>
+                <div class="section-header">Devices with Removable Storage</div>
+                <div class="computer-grid">
+                    <div class="drive-item">
+                        <div class="drive-icon">💽</div>
+                        <div class="drive-label">DVD Drive (E:)</div>
+                        <div class="drive-info"></div>
+                    </div>
+                    <div class="drive-item">
+                        <div class="drive-icon">🔌</div>
+                        <div class="drive-label">Ledger (F:)</div>
+                        <div class="drive-info">Hardware Wallet</div>
+                    </div>
+                </div>
+                <div class="section-header">Network</div>
+                <div class="computer-grid">
+                    <div class="drive-item">
+                        <div class="drive-icon">⛓️</div>
+                        <div class="drive-label">Ethereum</div>
+                        <div class="drive-info">Mainnet</div>
+                    </div>
+                    <div class="drive-item">
+                        <div class="drive-icon">🔷</div>
+                        <div class="drive-label">Polygon</div>
+                        <div class="drive-info">L2 Network</div>
+                    </div>
+                    <div class="drive-item">
+                        <div class="drive-icon">🟣</div>
+                        <div class="drive-label">Arbitrum</div>
+                        <div class="drive-info">L2 Network</div>
+                    </div>
+                    <div class="drive-item">
+                        <div class="drive-icon">📦</div>
+                        <div class="drive-label">Irys</div>
+                        <div class="drive-info">Storage Layer</div>
+                    </div>
+                    <div class="drive-item" style="background: linear-gradient(135deg, #1a1a2e, #2a2a44); border-radius: 8px; border: 1px solid #6b8cff;">
+                        <div class="drive-icon" style="font-size:32px;width:40px;height:40px;background:#1a1a2e;border-radius:8px;display:flex;align-items:center;justify-content:center;"><span style="width:24px;height:24px;border:2px solid #fff;border-radius:50%;display:block;"></span></div>
+                        <div class="drive-label" style="color:#fff;">Pulse</div>
+                        <div class="drive-info" style="color:#8fa4ff;">Polymarket</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="window-statusbar"><span>My Computer</span></div>
+    </div>
+
+    <!-- About Window -->
+    <div class="window" id="window-about" style="top: 70px; left: 140px;">
+        <div class="window-titlebar">
+            <div class="window-title"><div class="title-icon">👤</div><span>About Me - System Properties</span></div>
+            <div class="window-controls">
+                <button class="win-btn minimize">_</button>
+                <button class="win-btn maximize">☐</button>
+                <button class="win-btn close">✕</button>
+            </div>
+        </div>
+        <div class="window-content">
+            <div class="about-header">
+                <div class="avatar-box"><div class="avatar-placeholder">PA</div></div>
+                <div class="about-info">
+                    <h1>Pranay Agian</h1>
+                    <p class="tagline">Full Stack Developer | Web3 | Growth & BD</p>
+                </div>
+            </div>
+            <div class="about-details">
+                <div class="info-row"><span class="label">Alias:</span><span class="value highlight">0xPranayy</span></div>
+                <div class="info-row"><span class="label">Role:</span><span class="value">Full Stack Web3 Developer</span></div>
+                <div class="info-row"><span class="label">Experience:</span><span class="value">5-6 Years in Web3</span></div>
+                <div class="info-row"><span class="label">Chains:</span><span class="value">EVM & Solana</span></div>
+                <div class="info-row"><span class="label">Education:</span><span class="value">B.Tech (Bachelor of Technology)</span></div>
+                <div class="info-row"><span class="label">Languages:</span><span class="value">English, Hindi, Bengali</span></div>
+                <div class="info-row"><span class="label">Worked With:</span><span class="value highlight">Irys • Cardstack • AP Collective • Yeno Markets • TxFlow • Lunar Strategy • Polymarket</span></div>
+            </div>
+            <p class="about-bio">Full-stack web3 developer with 5-6 years of experience building blockchain applications and infrastructure across EVM chains and Solana. Running content and BD for leading crypto brands. Combines hands-on engineering with X audience and marketing network to take products from build to launch.</p>
+            <div class="xp-button-row">
+                <button class="xp-button" onclick="openWindow('contact')">Contact</button>
+                <button class="xp-button" onclick="openWindow('experience')">Experience</button>
+                <button class="xp-button" onclick="openWindow('skills')">Skills</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Window -->
+    <div class="window" id="window-projects" style="top: 90px; left: 200px; display: none; width: 580px;">
+        <div class="window-titlebar">
+            <div class="window-title"><div class="title-icon">📁</div><span>My Projects</span></div>
+            <div class="window-controls">
+                <button class="win-btn minimize">_</button>
+                <button class="win-btn maximize">☐</button>
+                <button class="win-btn close">✕</button>
+            </div>
+        </div>
+        <div class="window-toolbar">
+            <button class="toolbar-btn">← Back</button>
+            <button class="toolbar-btn">→</button>
+            <div class="address-bar"><span>📁</span><span>C:\Users\0xPranayy\Projects</span></div>
+        </div>
+        <div class="window-content explorer">
+            <div class="explorer-sidebar">
+                <div class="sidebar-section">
+                    <h4>⚡ Tasks</h4>
+                    <ul><li>Create new dApp</li><li>Deploy to mainnet</li><li>Run tests</li></ul>
+                </div>
+                <div class="sidebar-section">
+                    <h4>📍 Places</h4>
+                    <ul><li>GitHub</li><li>Etherscan</li><li>Irys Gateway</li></ul>
+                </div>
+            </div>
+            <div class="explorer-main">
+                <div class="file-item" style="background: linear-gradient(90deg, #1a1a2e 0%, #2a2a40 100%); border-color: #6b8cff;"><div class="file-icon" style="width:32px;height:32px;background:#1a1a2e;border-radius:6px;position:relative;display:flex;align-items:center;justify-content:center;font-size:0;"><span style="width:20px;height:20px;border:2px solid #fff;border-radius:50%;"></span></div><div class="file-info"><span class="file-name" style="color: #fff;">Pulse - pulseswipe.online</span><span class="file-desc" style="color: #8fa4ff;">⭐ FEATURED • Swipe-to-trade interface for Polymarket — fast, mobile-first UX for prediction market trading</span><span class="file-tags" style="color: #6b8cff;">React, TypeScript, Next.js, Polymarket API</span></div></div>
+                <div class="file-item"><div class="file-icon">⚡</div><div class="file-info"><span class="file-name">Decentralized_Exchange.sol</span><span class="file-desc">DeFi • AMM with liquidity pools & yield farming</span><span class="file-tags">Solidity, React, Ethers.js, Hardhat</span></div></div>
+                <div class="file-item"><div class="file-icon">🖼️</div><div class="file-info"><span class="file-name">NFT_Marketplace.tsx</span><span class="file-desc">NFT • Mint, buy & sell with permanent Irys storage</span><span class="file-tags">Next.js, Irys, Wagmi, RainbowKit</span></div></div>
+                <div class="file-item"><div class="file-icon">🏛️</div><div class="file-info"><span class="file-name">DAO_Governance.sol</span><span class="file-desc">DAO • On-chain voting & proposal management</span><span class="file-tags">Solidity, The Graph, React, TypeScript</span></div></div>
+                <div class="file-item"><div class="file-icon">💳</div><div class="file-info"><span class="file-name">MultiChain_Wallet.ts</span><span class="file-desc">Infrastructure • Secure multi-chain wallet</span><span class="file-tags">TypeScript, Viem, React Native</span></div></div>
+                <div class="file-item"><div class="file-icon">🎮</div><div class="file-info"><span class="file-name">Web3_Game.tsx</span><span class="file-desc">Gaming • On-chain game with NFT rewards</span><span class="file-tags">Unity, Solidity, React</span></div></div>
+                <div class="file-item"><div class="file-icon">📊</div><div class="file-info"><span class="file-name">DeFi_Dashboard.tsx</span><span class="file-desc">Analytics • Portfolio tracker & DeFi analytics</span><span class="file-tags">Next.js, The Graph, D3.js</span></div></div>
+            </div>
+        </div>
+        <div class="window-statusbar"><span>7 objects</span><span>|</span><span>🎯 Pulse featured</span><span>|</span><span>50+ projects total</span></div>
+    </div>
+
+    <!-- Skills Window -->
+    <div class="window" id="window-skills" style="top: 60px; left: 280px; display: none; width: 460px; height: 420px;">
+        <div class="window-titlebar">
+            <div class="window-title"><div class="title-icon">📝</div><span>Skills.txt - Notepad</span></div>
+            <div class="window-controls">
+                <button class="win-btn minimize">_</button>
+                <button class="win-btn maximize">☐</button>
+                <button class="win-btn close">✕</button>
+            </div>
+        </div>
+        <div class="window-menubar">
+            <span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span>
+        </div>
+        <div class="window-content notepad-content">
+            <pre>╔════════════════════════════════════════╗
+║     PRANAY AGIAN - TECH STACK         ║
+╚════════════════════════════════════════╝
+
+[FRONTEND DEVELOPMENT]
+ ├─ React             ████████████████ 100%
+ ├─ TypeScript        ███████████████░  95%
+ ├─ Next.js           ███████████████░  95%
+ └─ Tailwind CSS      ██████████████░░  90%
+
+[BACKEND DEVELOPMENT]
+ ├─ Node.js           ███████████████░  95%
+ ├─ Express           ██████████████░░  90%
+ ├─ REST APIs         ███████████████░  95%
+ └─ GraphQL           ██████████████░░  90%
+
+[BLOCKCHAINS]
+ ├─ EVM Chains        ████████████████ 100%
+ └─ Solana            ██████████████░░  90%
+
+[WEB3 TOOLING]
+ ├─ Ethers.js/Viem    ███████████████░  95%
+ ├─ Web3.js           ██████████████░░  90%
+ ├─ Solidity          ███████████████░  95%
+ ├─ Hardhat/Foundry   ██████████████░░  90%
+ └─ Wallet Connect    ██████████████░░  90%
+
+[DATABASES]
+ ├─ PostgreSQL        ██████████████░░  90%
+ └─ MongoDB           ██████████████░░  90%
+
+[DEVOPS]
+ ├─ Git               ████████████████ 100%
+ ├─ Docker            █████████████░░░  85%
+ └─ Vercel            ███████████████░  95%
+
+[MARKETING & BD]
+ ├─ Content (X)       ████████████████ 100%
+ ├─ Growth Partners   ███████████████░  95%
+ └─ Business Dev      ██████████████░░  90%
+
+────────────────────────────────────────
+ 📅 Experience: 5-6 Years in Web3
+ 🎓 Education: B.Tech
+ 🌐 Languages: English, Hindi, Bengali
+ ⭐ Brands: Irys, Cardstack, AP Collective, Yeno Markets, TxFlow, Lunar Strategy, Polymarket
+────────────────────────────────────────</pre>
+        </div>
+    </div>
+
+    <!-- Contact Window -->
+    <div class="window" id="window-contact" style="top: 100px; left: 220px; display: none; width: 480px;">
+        <div class="window-titlebar">
+            <div class="window-title"><div class="title-icon">📧</div><span>Contact - Outlook Express</span></div>
+            <div class="window-controls">
+                <button class="win-btn minimize">_</button>
+                <button class="win-btn maximize">☐</button>
+                <button class="win-btn close">✕</button>
+            </div>
+        </div>
+        <div class="window-toolbar">
+            <button class="toolbar-btn">📧 New</button>
+            <button class="toolbar-btn">📤 Send</button>
+            <button class="toolbar-btn">📎 Attach</button>
+            <button class="toolbar-btn">📖 Address</button>
+        </div>
+        <div class="window-content">
+            <div class="email-compose">
+                <div class="email-field"><label>To:</label><input type="text" value="0xpranayy@gmail.com" readonly></div>
+                <div class="email-field"><label>Cc:</label><input type="text" placeholder=""></div>
+                <div class="email-field"><label>Subject:</label><input type="text" placeholder="Let's build something in Web3!"></div>
+                <div class="email-body"><textarea placeholder="Write your message here...
+
+Hey 0xPranayy! I'd love to collaborate on..."></textarea></div>
+            </div>
+            <div class="contact-links">
+                <h3>🌐 Connect with me:</h3>
+                <div class="social-grid">
+                    <a href="https://x.com/pronoy" target="_blank" class="social-item"><span class="social-icon">𝕏</span><span>X (Twitter)</span></a>
+                    <a href="https://github.com/0xpranayyy" target="_blank" class="social-item"><span class="social-icon">◆</span><span>GitHub</span></a>
+                    <a href="https://t.me/OxPranayy" target="_blank" class="social-item"><span class="social-icon">✉</span><span>Telegram</span></a>
+                    <a href="mailto:0xpranayy@gmail.com" class="social-item"><span class="social-icon">📧</span><span>Email</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pulse Window -->
+    <div class="window" id="window-pulse" style="top: 45px; left: 120px; display: none; width: 560px;">
+        <div class="window-titlebar">
+            <div class="window-title"><div class="title-icon" style="width:16px;height:16px;background:#1a1a2e;border-radius:3px;position:relative;"><span style="position:absolute;width:10px;height:10px;border:1.5px solid #fff;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);"></span></div><span>Pulse - pulseswipe.online</span></div>
+            <div class="window-controls">
+                <button class="win-btn minimize">_</button>
+                <button class="win-btn maximize">☐</button>
+                <button class="win-btn close">✕</button>
+            </div>
+        </div>
+        <div class="window-toolbar">
+            <button class="toolbar-btn">← Back</button>
+            <button class="toolbar-btn">→</button>
+            <button class="toolbar-btn">🔄</button>
+            <button class="toolbar-btn">🏠</button>
+            <div class="address-bar">
+                <span>🔒</span>
+                <span style="flex:1">https://pulseswipe.online</span>
+                <button class="go-btn">Go</button>
+            </div>
+        </div>
+        <div class="window-content">
+            <div class="ambassador-badge" style="background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%); border-color: #6b8cff;">
+                <div class="pulse-logo"></div>
+                <div class="badge-text">
+                    <span class="badge-title" style="color: #8fa4ff;">Founder & Builder</span>
+                    <span class="badge-brand" style="color: #fff; letter-spacing: 4px;">PULSE</span>
+                </div>
+            </div>
+            <div class="ie-section">
+                <h2>📊 What is Pulse?</h2>
+                <p>Pulse is building the next generation of predictions market tools on Polymarket. Swipe through markets, make predictions, and stay ahead of the curve with real-time insights and analytics.</p>
+            </div>
+            <div class="ie-section">
+                <h2>⚡ Features</h2>
+                <ul class="activities-list">
+                    <li>📱 Swipe-based market discovery</li>
+                    <li>📈 Real-time market analytics</li>
+                    <li>🔔 Smart notifications & alerts</li>
+                    <li>💹 Portfolio tracking</li>
+                    <li>🎯 Prediction insights & trends</li>
+                    <li>⛓️ Built on Polymarket</li>
+                </ul>
+            </div>
+            <div class="ie-section">
+                <h2>🏗️ Tech Stack</h2>
+                <p style="font-size: 11px; color: #666;">Next.js • TypeScript • Polymarket API • Web3 • Real-time Data</p>
+            </div>
+            <div class="ie-stats" style="background: linear-gradient(180deg, #fff8e1 0%, #ffecb3 100%);">
+                <div class="ie-stat"><span class="stat-num" style="color: #ff6f00;">Live</span><span class="stat-label">Status</span></div>
+                <div class="ie-stat"><span class="stat-num" style="color: #ff6f00;">24/7</span><span class="stat-label">Markets</span></div>
+                <div class="ie-stat"><span class="stat-num" style="color: #ff6f00;">🚀</span><span class="stat-label">Shipping</span></div>
+            </div>
+        </div>
+        <div class="window-statusbar"><span>✓ Done</span><span>🎯 pulseswipe.online</span></div>
+    </div>
+
+    <!-- Partnerships Window -->
+    <div class="window" id="window-irys" style="top: 50px; left: 160px; display: none; width: 560px;">
+        <div class="window-titlebar">
+            <div class="window-title"><div class="title-icon">🤝</div><span>Brand Partnerships - Internet Explorer</span></div>
+            <div class="window-controls">
+                <button class="win-btn minimize">_</button>
+                <button class="win-btn maximize">☐</button>
+                <button class="win-btn close">✕</button>
+            </div>
+        </div>
+        <div class="window-toolbar">
+            <button class="toolbar-btn">← Back</button>
+            <button class="toolbar-btn">→</button>
+            <button class="toolbar-btn">🔄</button>
+            <button class="toolbar-btn">🏠</button>
+            <div class="address-bar">
+                <span>🔒</span>
+                <span style="flex:1">https://0xpranayy.xyz/partnerships</span>
+                <button class="go-btn">Go</button>
+            </div>
+        </div>
+        <div class="window-content" style="max-height: 380px; overflow-y: auto;">
+            <div style="text-align: center; padding: 15px; background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%); border-radius: 8px; margin-bottom: 15px;">
+                <h2 style="color: #fff; margin: 0 0 5px 0; font-size: 16px;">🤝 Brands I've Worked With</h2>
+                <p style="color: #8fa4ff; margin: 0; font-size: 12px;">Growth, Content & Development Partnerships</p>
+            </div>
+
+            <div style="display: grid; gap: 12px;">
+                <!-- Irys -->
+                <div style="background: linear-gradient(180deg, #fff 0%, #f5f5f5 100%); border: 1px solid #ddd; border-radius: 8px; padding: 15px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                        <div style="width: 40px; height: 40px; background: #000; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold;">IR</div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 14px; color: #333;">Irys</h3>
+                            <p style="margin: 0; font-size: 11px; color: #666;">Tech Guild Ambassador & Global Moderator</p>
+                        </div>
+                    </div>
+                    <p style="font-size: 11px; color: #555; margin: 0;">Built full-stack dApps, managed community, created technical content for the provenance layer protocol.</p>
+                </div>
+
+                <!-- AP Collective -->
+                <div style="background: linear-gradient(180deg, #fff 0%, #f5f5f5 100%); border: 1px solid #ddd; border-radius: 8px; padding: 15px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold;">AP</div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 14px; color: #333;">AP Collective</h3>
+                            <p style="margin: 0; font-size: 11px; color: #666;">Growth & Content Partner</p>
+                        </div>
+                    </div>
+                    <p style="font-size: 11px; color: #555; margin: 0;">Drove growth campaigns, user onboarding, and promotional content for Web3 projects.</p>
+                </div>
+
+                <!-- Lunar Strategy -->
+                <div style="background: linear-gradient(180deg, #fff 0%, #f5f5f5 100%); border: 1px solid #ddd; border-radius: 8px; padding: 15px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold;">LS</div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 14px; color: #333;">Lunar Strategy</h3>
+                            <p style="margin: 0; font-size: 11px; color: #666;">Marketing & BD Partner</p>
+                        </div>
+                    </div>
+                    <p style="font-size: 11px; color: #555; margin: 0;">Collaborated on marketing strategies, business development, and brand promotion campaigns.</p>
+                </div>
+
+                <!-- Cardstack -->
+                <div style="background: linear-gradient(180deg, #fff 0%, #f5f5f5 100%); border: 1px solid #ddd; border-radius: 8px; padding: 15px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #ff6b35 0%, #f7931a 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold;">CS</div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 14px; color: #333;">Cardstack</h3>
+                            <p style="margin: 0; font-size: 11px; color: #666;">Ecosystem Contributor</p>
+                        </div>
+                    </div>
+                    <p style="font-size: 11px; color: #555; margin: 0;">Contributed to ecosystem growth and development initiatives for the Cardstack protocol.</p>
+                </div>
+
+                <!-- Yeno Markets -->
+                <div style="background: linear-gradient(180deg, #fff 0%, #f5f5f5 100%); border: 1px solid #ddd; border-radius: 8px; padding: 15px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #00c9ff 0%, #92fe9d 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #333; font-weight: bold;">YM</div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 14px; color: #333;">Yeno Markets</h3>
+                            <p style="margin: 0; font-size: 11px; color: #666;">Campaign Partner</p>
+                        </div>
+                    </div>
+                    <p style="font-size: 11px; color: #555; margin: 0;">Executed growth campaigns and promotional strategies for prediction market platform.</p>
+                </div>
+
+                <!-- TxFlow -->
+                <div style="background: linear-gradient(180deg, #fff 0%, #f5f5f5 100%); border: 1px solid #ddd; border-radius: 8px; padding: 15px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold;">TX</div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 14px; color: #333;">TxFlow</h3>
+                            <p style="margin: 0; font-size: 11px; color: #666;">Campaign Partner</p>
+                        </div>
+                    </div>
+                    <p style="font-size: 11px; color: #555; margin: 0;">Drove awareness and user acquisition campaigns for blockchain transaction tools.</p>
+                </div>
+
+                <!-- Polymarket -->
+                <div style="background: linear-gradient(180deg, #fff 0%, #f5f5f5 100%); border: 1px solid #ddd; border-radius: 8px; padding: 15px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #1652f0 0%, #0052ff 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold;">PM</div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 14px; color: #333;">Polymarket</h3>
+                            <p style="margin: 0; font-size: 11px; color: #666;">Ecosystem Builder</p>
+                        </div>
+                    </div>
+                    <p style="font-size: 11px; color: #555; margin: 0;">Built Pulse — a swipe-first mobile interface for Polymarket prediction markets.</p>
+                </div>
+            </div>
+
+            <div class="ie-stats" style="margin-top: 15px;">
+                <div class="ie-stat"><span class="stat-num">7+</span><span class="stat-label">Brands</span></div>
+                <div class="ie-stat"><span class="stat-num">100+</span><span class="stat-label">Content</span></div>
+                <div class="ie-stat"><span class="stat-num">5-6</span><span class="stat-label">Years Exp</span></div>
+            </div>
+        </div>
+        <div class="window-statusbar"><span>✓ Done</span><span>🌐 Internet</span></div>
+    </div>
+
+    <!-- Experience Window -->
+    <div class="window" id="window-experience" style="top: 50px; left: 120px; display: none; width: 520px;">
+        <div class="window-titlebar">
+            <div class="window-title"><div class="title-icon">💼</div><span>Work Experience - Windows Explorer</span></div>
+            <div class="window-controls">
+                <button class="win-btn minimize">_</button>
+                <button class="win-btn maximize">☐</button>
+                <button class="win-btn close">✕</button>
+            </div>
+        </div>
+        <div class="window-content" style="max-height: 400px; overflow-y: auto;">
+            <div style="padding: 10px;">
+                <div style="background: linear-gradient(180deg, #fff 0%, #f0f0f0 100%); border: 1px solid #ccc; border-radius: 5px; padding: 15px; margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h3 style="color: #003399; margin: 0 0 5px 0; font-size: 14px;">⭐ Tech Guild Ambassador</h3>
+                            <p style="color: #666; margin: 0; font-size: 12px; font-weight: bold;">Irys</p>
+                        </div>
+                        <span style="background: #e8f4e8; color: #2d7d2d; padding: 2px 8px; border-radius: 3px; font-size: 10px;">1 Year</span>
+                    </div>
+                    <ul style="margin: 10px 0 0 0; padding-left: 20px; font-size: 11px; color: #333; line-height: 1.6;">
+                        <li>Shipped several full-stack applications on the Irys network spanning frontend, backend, and onchain integration</li>
+                        <li>Independently built <b>Pulse</b> — a swipe-to-trade interface for Polymarket</li>
+                    </ul>
+                </div>
+
+                <div style="background: linear-gradient(180deg, #fff 0%, #f0f0f0 100%); border: 1px solid #ccc; border-radius: 5px; padding: 15px; margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h3 style="color: #003399; margin: 0 0 5px 0; font-size: 14px;">🌐 Global Moderator</h3>
+                            <p style="color: #666; margin: 0; font-size: 12px; font-weight: bold;">Irys</p>
+                        </div>
+                        <span style="background: #e8f4e8; color: #2d7d2d; padding: 2px 8px; border-radius: 3px; font-size: 10px;">1 Year</span>
+                    </div>
+                    <ul style="margin: 10px 0 0 0; padding-left: 20px; font-size: 11px; color: #333; line-height: 1.6;">
+                        <li>Managed and moderated the global Irys community</li>
+                        <li>Handled day-to-day member support and engagement</li>
+                    </ul>
+                </div>
+
+                <div style="background: linear-gradient(180deg, #fff 0%, #f0f0f0 100%); border: 1px solid #ccc; border-radius: 5px; padding: 15px; margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h3 style="color: #003399; margin: 0 0 5px 0; font-size: 14px;">📈 Growth Marketer & Content Creator</h3>
+                            <p style="color: #666; margin: 0; font-size: 12px; font-weight: bold;">Freelance / Web3 Brands</p>
+                        </div>
+                        <span style="background: #fff3e0; color: #e65100; padding: 2px 8px; border-radius: 3px; font-size: 10px;">Ongoing</span>
+                    </div>
+                    <ul style="margin: 10px 0 0 0; padding-left: 20px; font-size: 11px; color: #333; line-height: 1.6;">
+                        <li>Grew and monetized a web3-focused audience on X through consistent content and community engagement</li>
+                        <li>Partnered with <b>AP Collective</b> and <b>Lunar Strategy</b> to drive growth, promotion, and user onboarding</li>
+                    </ul>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%); border: 1px solid #444; border-radius: 5px; padding: 15px; color: #fff;">
+                    <h3 style="color: #8fa4ff; margin: 0 0 10px 0; font-size: 14px;">🎓 Education</h3>
+                    <p style="margin: 0; font-size: 12px;"><b>Bachelor of Technology (B.Tech)</b></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minesweeper Window -->
+    <div class="window" id="window-minesweeper" style="top: 80px; left: 200px; display: none; width: 220px;">
+        <div class="window-titlebar">
+            <div class="window-title"><div class="title-icon">💣</div><span>Minesweeper</span></div>
+            <div class="window-controls">
+                <button class="win-btn minimize">_</button>
+                <button class="win-btn maximize">☐</button>
+                <button class="win-btn close">✕</button>
+            </div>
+        </div>
+        <div class="window-content" style="padding: 0;">
+            <div class="minesweeper-game">
+                <div class="mine-header">
+                    <div class="mine-counter" id="mineCount">010</div>
+                    <div class="mine-face" id="mineFace" onclick="initMinesweeper()">🙂</div>
+                    <div class="mine-counter" id="mineTimer">000</div>
+                </div>
+                <div class="mine-grid" id="mineGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculator Window -->
+    <div class="window" id="window-calculator" style="top: 100px; left: 250px; display: none; width: 220px;">
+        <div class="window-titlebar">
+            <div class="window-title"><div class="title-icon">🧮</div><span>Calculator</span></div>
+            <div class="window-controls">
+                <button class="win-btn minimize">_</button>
+                <button class="win-btn maximize">☐</button>
+                <button class="win-btn close">✕</button>
+            </div>
+        </div>
+        <div class="window-content" style="padding: 5px; background: #d4d0c8;">
+            <div class="calc-display" id="calcDisplay">0</div>
+            <div class="calc-buttons">
+                <button class="calc-btn" onclick="calcClear()">C</button>
+                <button class="calc-btn" onclick="calcClearEntry()">CE</button>
+                <button class="calc-btn" onclick="calcBackspace()">←</button>
+                <button class="calc-btn op" onclick="calcOp('/')">÷</button>
+                <button class="calc-btn" onclick="calcNum('7')">7</button>
+                <button class="calc-btn" onclick="calcNum('8')">8</button>
+                <button class="calc-btn" onclick="calcNum('9')">9</button>
+                <button class="calc-btn op" onclick="calcOp('*')">×</button>
+                <button class="calc-btn" onclick="calcNum('4')">4</button>
+                <button class="calc-btn" onclick="calcNum('5')">5</button>
+                <button class="calc-btn" onclick="calcNum('6')">6</button>
+                <button class="calc-btn op" onclick="calcOp('-')">−</button>
+                <button class="calc-btn" onclick="calcNum('1')">1</button>
+                <button class="calc-btn" onclick="calcNum('2')">2</button>
+                <button class="calc-btn" onclick="calcNum('3')">3</button>
+                <button class="calc-btn op" onclick="calcOp('+')">+</button>
+                <button class="calc-btn" onclick="calcNum('0')" style="grid-column: span 2;">0</button>
+                <button class="calc-btn" onclick="calcNum('.')">.</button>
+                <button class="calc-btn eq" onclick="calcEquals()">=</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notepad Window -->
+    <div class="window" id="window-notepad" style="top: 60px; left: 180px; display: none; width: 400px; height: 300px;">
+        <div class="window-titlebar">
+            <div class="window-title"><div class="title-icon">📝</div><span>Untitled - Notepad</span></div>
+            <div class="window-controls">
+                <button class="win-btn minimize">_</button>
+                <button class="win-btn maximize">☐</button>
+                <button class="win-btn close">✕</button>
+            </div>
+        </div>
+        <div class="window-content" style="padding: 0; height: calc(100% - 30px); display: flex; flex-direction: column;">
+            <div class="notepad-menu">
+                <span>File</span>
+                <span>Edit</span>
+                <span>Format</span>
+                <span>View</span>
+                <span>Help</span>
+            </div>
+            <textarea class="notepad-textarea" placeholder="Start typing here...
+
+Welcome to 0xPranayy's Portfolio!
+
+You can use this notepad to take notes while exploring.
+
+- Founder @ Pulse (pulseswipe.online)
+- Full Stack Web3 Developer
+- Irys Ambassador
+- Predictions Market Maxi
+
+Feel free to reach out! 📧"></textarea>
+        </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div class="taskbar">
+        <button class="start-button" id="startBtn">
+            <span class="start-icon">🪟</span>
+            <span>start</span>
+        </button>
+        <div class="quick-launch">
+            <div class="quick-launch-btn" title="Show Desktop">🖥️</div>
+            <div class="quick-launch-btn" title="Internet Explorer" onclick="openWindow('irys')">🌐</div>
+            <div class="quick-launch-btn" title="Outlook Express" onclick="openWindow('contact')">📧</div>
+        </div>
+        <div class="taskbar-items" id="taskbarItems"></div>
+        <div class="system-tray">
+            <div class="tray-icons">
+                <span class="tray-icon">🔊</span>
+                <span class="tray-icon">📶</span>
+                <span class="tray-icon">🛡️</span>
+                <span class="tray-icon">⚡</span>
+            </div>
+            <div class="clock" id="clock"></div>
+        </div>
+    </div>
+
+    <!-- Start Menu -->
+    <div class="start-menu" id="startMenu">
+        <div class="start-header">
+            <div class="user-avatar">0x</div>
+            <span class="user-name">0xPranayy</span>
+        </div>
+        <div class="start-content">
+            <div class="start-left">
+                <div class="start-item" data-window="pulse"><div class="start-icon" style="width:24px;height:24px;background:#1a1a2e;border-radius:5px;position:relative;display:flex;align-items:center;justify-content:center;"><span style="width:14px;height:14px;border:2px solid #fff;border-radius:50%;"></span></div><span>Pulse - My Startup</span></div>
+                <div class="start-item" data-window="irys"><div class="start-icon">🌐</div><span>Internet Explorer</span></div>
+                <div class="start-item" data-window="contact"><div class="start-icon">📧</div><span>Outlook Express</span></div>
+                <div class="start-divider"></div>
+                <div class="start-item" data-window="about"><div class="start-icon">👤</div><span>About Me</span></div>
+                <div class="start-item" data-window="projects"><div class="start-icon">📁</div><span>My Projects</span></div>
+                <div class="start-item" data-window="skills"><div class="start-icon">📝</div><span>Skills.txt</span></div>
+                <div class="start-item" data-window="experience"><div class="start-icon">💼</div><span>Experience</span></div>
+                <div class="start-item" data-window="computer"><div class="start-icon">🖥️</div><span>My Computer</span></div>
+                <div class="start-divider"></div>
+                <div class="start-item" data-window="minesweeper"><div class="start-icon">💣</div><span>Minesweeper</span></div>
+                <div class="start-item" data-window="calculator"><div class="start-icon">🧮</div><span>Calculator</span></div>
+                <div class="start-item" data-window="notepad"><div class="start-icon">📝</div><span>Notepad</span></div>
+                <div class="start-divider"></div>
+                <div class="start-item"><div class="start-icon">📂</div><span>All Programs</span><span class="arrow">▸</span></div>
+            </div>
+            <div class="start-right">
+                <div class="start-item-right">My Documents</div>
+                <div class="start-item-right">My Pictures</div>
+                <div class="start-item-right">My Music</div>
+                <div class="start-item-right">My Computer</div>
+                <div class="start-divider"></div>
+                <div class="start-item-right">Control Panel</div>
+                <div class="start-item-right">Printers and Faxes</div>
+                <div class="start-item-right">Help and Support</div>
+                <div class="start-divider"></div>
+                <div class="start-item-right">Search</div>
+                <div class="start-item-right">Run...</div>
+            </div>
+        </div>
+        <div class="start-footer">
+            <button class="start-footer-btn">🔒 Log Off</button>
+            <button class="start-footer-btn">⏻ Turn Off</button>
+        </div>
+    </div>
+</div>
+
+                </div><!-- End screen-content -->
+            </div><!-- End crt-screen -->
+        </div><!-- End monitor-bezel -->
+        <div class="monitor-controls">
+            <span class="monitor-brand">0xPranayy</span>
+            <div class="monitor-buttons">
+                <div class="monitor-btn"></div>
+                <div class="monitor-btn"></div>
+                <div class="monitor-btn"></div>
+                <div class="power-led"></div>
+            </div>
+        </div>
+    </div><!-- End crt-monitor -->
+    <div class="monitor-stand"></div>
+    <div class="monitor-base"></div>
+
+    <!-- Keyboard -->
+    <div class="keyboard" style="margin-top: 15px;">
+        <div class="keyboard-keys">
+            <div class="key">Esc</div><div class="key">F1</div><div class="key">F2</div><div class="key">F3</div><div class="key">F4</div><div class="key">F5</div><div class="key">F6</div><div class="key">F7</div><div class="key">F8</div><div class="key">F9</div><div class="key">F10</div><div class="key">F11</div><div class="key">F12</div><div class="key">Prt</div><div class="key">Del</div>
+            <div class="key">`</div><div class="key">1</div><div class="key">2</div><div class="key">3</div><div class="key">4</div><div class="key">5</div><div class="key">6</div><div class="key">7</div><div class="key">8</div><div class="key">9</div><div class="key">0</div><div class="key">-</div><div class="key">=</div><div class="key enter">Back</div>
+            <div class="key">Tab</div><div class="key">Q</div><div class="key">W</div><div class="key">E</div><div class="key">R</div><div class="key">T</div><div class="key">Y</div><div class="key">U</div><div class="key">I</div><div class="key">O</div><div class="key">P</div><div class="key">[</div><div class="key">]</div><div class="key enter">Enter</div>
+            <div class="key shift">Caps</div><div class="key">A</div><div class="key">S</div><div class="key">D</div><div class="key">F</div><div class="key">G</div><div class="key">H</div><div class="key">J</div><div class="key">K</div><div class="key">L</div><div class="key">;</div><div class="key">'</div><div class="key shift">Shift</div>
+            <div class="key">Ctrl</div><div class="key">Win</div><div class="key">Alt</div><div class="key space"></div><div class="key">Alt</div><div class="key">Fn</div><div class="key">←</div><div class="key">↓</div><div class="key">→</div>
+        </div>
+    </div>
+    </div><!-- End computer-setup -->
+
+    <!-- Right Speaker -->
+    <div class="speaker"></div>
+
+    <!-- Mouse -->
+    <div class="mouse-pad">
+        <div class="mouse">
+            <div class="mouse-cable"></div>
+        </div>
+    </div>
+
+    <!-- CPU Tower -->
+    <div class="cpu-tower">
+        <div class="cpu-power-btn"></div>
+        <div class="cpu-led"></div>
+        <div class="cpu-vents"></div>
+    </div>
+</div><!-- End desk-setup -->
+
+<script>
+// XP Sound System using Web Audio API
+let audioCtx = null;
+
+function initAudio() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    return audioCtx;
+}
+
+function playStartupSound() {
+    const ctx = initAudio();
+    const now = ctx.currentTime;
+
+    // Windows XP startup-inspired chord progression
+    const notes = [
+        { freq: 587.33, start: 0, dur: 0.8 },      // D5
+        { freq: 440.00, start: 0.15, dur: 0.7 },   // A4
+        { freq: 523.25, start: 0.3, dur: 0.9 },    // C5
+        { freq: 659.25, start: 0.5, dur: 1.0 },    // E5
+        { freq: 783.99, start: 0.7, dur: 1.2 },    // G5
+        { freq: 880.00, start: 0.9, dur: 1.5 },    // A5
+    ];
+
+    notes.forEach(note => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.value = note.freq;
+
+        gain.gain.setValueAtTime(0, now + note.start);
+        gain.gain.linearRampToValueAtTime(0.15, now + note.start + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + note.start + note.dur);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now + note.start);
+        osc.stop(now + note.start + note.dur + 0.1);
+    });
+}
+
+function playClickSound() {
+    const ctx = initAudio();
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(800, now);
+    osc.frequency.exponentialRampToValueAtTime(400, now + 0.05);
+
+    gain.gain.setValueAtTime(0.1, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.06);
+}
+
+function playWindowOpenSound() {
+    const ctx = initAudio();
+    const now = ctx.currentTime;
+
+    // Ascending whoosh
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(300, now);
+    osc.frequency.exponentialRampToValueAtTime(600, now + 0.1);
+
+    gain.gain.setValueAtTime(0.12, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.15);
+}
+
+function playWindowCloseSound() {
+    const ctx = initAudio();
+    const now = ctx.currentTime;
+
+    // Descending whoosh
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(500, now);
+    osc.frequency.exponentialRampToValueAtTime(200, now + 0.1);
+
+    gain.gain.setValueAtTime(0.1, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.12);
+}
+
+function playDingSound() {
+    const ctx = initAudio();
+    const now = ctx.currentTime;
+
+    // Classic Windows ding
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.value = 880;
+
+    gain.gain.setValueAtTime(0.15, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.35);
+}
+
+function playStartMenuSound() {
+    const ctx = initAudio();
+    const now = ctx.currentTime;
+
+    // Pop sound
+    [600, 800].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+
+        gain.gain.setValueAtTime(0.08, now + i * 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.03 + 0.08);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now + i * 0.03);
+        osc.stop(now + i * 0.03 + 0.1);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initBoot();
+    initDesktopIcons();
+    initWindows();
+    initStartMenu();
+    initClock();
+});
+
+function initBoot() {
+    setTimeout(() => {
+        document.getElementById('bootScreen').style.display = 'none';
+        playStartupSound();
+        setTimeout(() => openWindow('about'), 500);
+    }, 3000);
+}
+
+function initDesktopIcons() {
+    document.querySelectorAll('.desktop-icon[data-window]').forEach(icon => {
+        icon.addEventListener('click', (e) => {
+            if (e.detail === 1) {
+                playClickSound();
+                document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
+                icon.classList.add('selected');
+            }
+        });
+        icon.addEventListener('dblclick', () => openWindow(icon.dataset.window));
+    });
+
+    document.getElementById('desktop').addEventListener('click', (e) => {
+        if (e.target.id === 'desktop') {
+            document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
+        }
+    });
+}
+
+let windowZIndex = 10;
+
+function initWindows() {
+    document.querySelectorAll('.window').forEach(win => {
+        const titlebar = win.querySelector('.window-titlebar');
+        const closeBtn = win.querySelector('.win-btn.close');
+        const minBtn = win.querySelector('.win-btn.minimize');
+        const maxBtn = win.querySelector('.win-btn.maximize');
+
+        win.addEventListener('mousedown', () => focusWindow(win));
+
+        let isDragging = false, startX, startY, startLeft, startTop;
+
+        titlebar.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.window-controls') || win.classList.contains('maximized')) return;
+            isDragging = true;
+            win.classList.add('dragging');
+            startX = e.clientX; startY = e.clientY;
+            startLeft = win.offsetLeft; startTop = win.offsetTop;
+
+            const onDrag = (e) => {
+                if (!isDragging) return;
+                let newLeft = startLeft + e.clientX - startX;
+                let newTop = startTop + e.clientY - startY;
+                newTop = Math.max(0, newTop);
+                win.style.left = newLeft + 'px';
+                win.style.top = newTop + 'px';
+            };
+
+            const stopDrag = () => {
+                isDragging = false;
+                win.classList.remove('dragging');
+                document.removeEventListener('mousemove', onDrag);
+                document.removeEventListener('mouseup', stopDrag);
+            };
+
+            document.addEventListener('mousemove', onDrag);
+            document.addEventListener('mouseup', stopDrag);
+        });
+
+        closeBtn?.addEventListener('click', () => { playWindowCloseSound(); win.style.display = 'none'; updateTaskbar(); });
+        minBtn?.addEventListener('click', () => { playWindowCloseSound(); win.style.display = 'none'; updateTaskbar(); });
+        maxBtn?.addEventListener('click', () => win.classList.toggle('maximized'));
+        titlebar.addEventListener('dblclick', (e) => { if (!e.target.closest('.window-controls')) win.classList.toggle('maximized'); });
+    });
+}
+
+function openWindow(id) {
+    const win = document.getElementById('window-' + id);
+    if (!win) return;
+    playWindowOpenSound();
+    win.style.display = 'block';
+    focusWindow(win);
+    updateTaskbar();
+}
+
+function focusWindow(win) {
+    document.querySelectorAll('.window').forEach(w => { w.classList.remove('focused'); w.classList.add('inactive'); });
+    win.classList.add('focused');
+    win.classList.remove('inactive');
+    win.style.zIndex = ++windowZIndex;
+    updateTaskbar();
+}
+
+function updateTaskbar() {
+    const items = document.getElementById('taskbarItems');
+    items.innerHTML = '';
+    document.querySelectorAll('.window').forEach(win => {
+        if (win.style.display !== 'none') {
+            const title = win.querySelector('.window-title span').textContent;
+            const icon = win.querySelector('.title-icon')?.textContent || '📄';
+            const item = document.createElement('div');
+            item.className = 'taskbar-item' + (win.classList.contains('focused') ? ' active' : '');
+            item.innerHTML = icon + ' ' + title;
+            item.onclick = () => { win.style.display = 'block'; focusWindow(win); };
+            items.appendChild(item);
+        }
+    });
+}
+
+function initStartMenu() {
+    const startBtn = document.getElementById('startBtn');
+    const startMenu = document.getElementById('startMenu');
+
+    startBtn.onclick = (e) => { e.stopPropagation(); playStartMenuSound(); startMenu.classList.toggle('active'); };
+    document.addEventListener('click', (e) => {
+        if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove('active');
+    });
+
+    startMenu.querySelectorAll('.start-item[data-window]').forEach(item => {
+        item.onclick = () => { openWindow(item.dataset.window); startMenu.classList.remove('active'); };
+    });
+}
+
+function initClock() {
+    const clock = document.getElementById('clock');
+    const update = () => {
+        const now = new Date();
+        const h = now.getHours() % 12 || 12;
+        const m = now.getMinutes().toString().padStart(2, '0');
+        clock.textContent = h + ':' + m + ' ' + (now.getHours() >= 12 ? 'PM' : 'AM');
+    };
+    update();
+    setInterval(update, 1000);
+}
+
+window.openWindow = openWindow;
+
+// ============ MINESWEEPER ============
+let mineBoard = [];
+let mineRevealed = [];
+let mineGameOver = false;
+const MINE_SIZE = 9;
+const MINE_COUNT = 10;
+
+function initMinesweeper() {
+    mineBoard = [];
+    mineRevealed = [];
+    mineGameOver = false;
+    document.getElementById('mineFace').textContent = '🙂';
+    document.getElementById('mineCount').textContent = '010';
+
+    // Create empty board
+    for (let i = 0; i < MINE_SIZE * MINE_SIZE; i++) {
+        mineBoard[i] = 0;
+        mineRevealed[i] = false;
+    }
+
+    // Place mines
+    let placed = 0;
+    while (placed < MINE_COUNT) {
+        const pos = Math.floor(Math.random() * MINE_SIZE * MINE_SIZE);
+        if (mineBoard[pos] !== -1) {
+            mineBoard[pos] = -1;
+            placed++;
+        }
+    }
+
+    // Calculate numbers
+    for (let i = 0; i < MINE_SIZE * MINE_SIZE; i++) {
+        if (mineBoard[i] === -1) continue;
+        let count = 0;
+        const row = Math.floor(i / MINE_SIZE);
+        const col = i % MINE_SIZE;
+        for (let dr = -1; dr <= 1; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+                const nr = row + dr, nc = col + dc;
+                if (nr >= 0 && nr < MINE_SIZE && nc >= 0 && nc < MINE_SIZE) {
+                    if (mineBoard[nr * MINE_SIZE + nc] === -1) count++;
+                }
+            }
+        }
+        mineBoard[i] = count;
+    }
+
+    renderMineGrid();
+}
+
+function renderMineGrid() {
+    const grid = document.getElementById('mineGrid');
+    grid.innerHTML = '';
+    for (let i = 0; i < MINE_SIZE * MINE_SIZE; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'mine-cell';
+        cell.onclick = () => revealCell(i);
+        if (mineRevealed[i]) {
+            cell.classList.add('revealed');
+            if (mineBoard[i] === -1) {
+                cell.textContent = '💣';
+                cell.classList.add('mine');
+            } else if (mineBoard[i] > 0) {
+                cell.textContent = mineBoard[i];
+                cell.dataset.num = mineBoard[i];
+            }
+        }
+        grid.appendChild(cell);
+    }
+}
+
+function revealCell(i) {
+    if (mineGameOver || mineRevealed[i]) return;
+    mineRevealed[i] = true;
+
+    if (mineBoard[i] === -1) {
+        mineGameOver = true;
+        document.getElementById('mineFace').textContent = '😵';
+        for (let j = 0; j < MINE_SIZE * MINE_SIZE; j++) {
+            if (mineBoard[j] === -1) mineRevealed[j] = true;
+        }
+    } else if (mineBoard[i] === 0) {
+        const row = Math.floor(i / MINE_SIZE);
+        const col = i % MINE_SIZE;
+        for (let dr = -1; dr <= 1; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+                const nr = row + dr, nc = col + dc;
+                if (nr >= 0 && nr < MINE_SIZE && nc >= 0 && nc < MINE_SIZE) {
+                    revealCell(nr * MINE_SIZE + nc);
+                }
+            }
+        }
+    }
+
+    renderMineGrid();
+    checkMineWin();
+}
+
+function checkMineWin() {
+    let revealed = 0;
+    for (let i = 0; i < MINE_SIZE * MINE_SIZE; i++) {
+        if (mineRevealed[i] && mineBoard[i] !== -1) revealed++;
+    }
+    if (revealed === MINE_SIZE * MINE_SIZE - MINE_COUNT) {
+        mineGameOver = true;
+        document.getElementById('mineFace').textContent = '😎';
+    }
+}
+
+// ============ CALCULATOR ============
+let calcValue = '0';
+let calcOperator = null;
+let calcPrevValue = null;
+let calcNewNumber = true;
+
+function updateCalcDisplay() {
+    document.getElementById('calcDisplay').textContent = calcValue;
+}
+
+function calcNum(n) {
+    if (calcNewNumber) {
+        calcValue = n;
+        calcNewNumber = false;
+    } else {
+        calcValue = calcValue === '0' ? n : calcValue + n;
+    }
+    updateCalcDisplay();
+}
+
+function calcOp(op) {
+    calcPrevValue = parseFloat(calcValue);
+    calcOperator = op;
+    calcNewNumber = true;
+}
+
+function calcEquals() {
+    if (calcOperator && calcPrevValue !== null) {
+        const current = parseFloat(calcValue);
+        let result;
+        switch (calcOperator) {
+            case '+': result = calcPrevValue + current; break;
+            case '-': result = calcPrevValue - current; break;
+            case '*': result = calcPrevValue * current; break;
+            case '/': result = calcPrevValue / current; break;
+        }
+        calcValue = String(result);
+        calcOperator = null;
+        calcPrevValue = null;
+        calcNewNumber = true;
+        updateCalcDisplay();
+    }
+}
+
+function calcClear() {
+    calcValue = '0';
+    calcOperator = null;
+    calcPrevValue = null;
+    calcNewNumber = true;
+    updateCalcDisplay();
+}
+
+function calcClearEntry() {
+    calcValue = '0';
+    calcNewNumber = true;
+    updateCalcDisplay();
+}
+
+function calcBackspace() {
+    calcValue = calcValue.length > 1 ? calcValue.slice(0, -1) : '0';
+    updateCalcDisplay();
+}
+
+// ============ CLIPPY ============
+function toggleClippy() {
+    const clippy = document.getElementById('clippy');
+    clippy.classList.toggle('active');
+}
+
+function showClippy() {
+    setTimeout(() => {
+        document.getElementById('clippy').classList.add('active');
+    }, 5000);
+}
+
+document.getElementById('clippy')?.addEventListener('click', () => {
+    document.getElementById('clippy').classList.remove('active');
+});
+
+// ============ BSOD ============
+function triggerBSOD() {
+    document.getElementById('bsod').classList.add('active');
+    document.getElementById('contextMenu').classList.remove('active');
+}
+
+document.getElementById('bsod')?.addEventListener('click', () => {
+    document.getElementById('bsod').classList.remove('active');
+});
+
+// ============ CONTEXT MENU ============
+document.addEventListener('contextmenu', (e) => {
+    const desktop = document.getElementById('desktop');
+    if (desktop && desktop.contains(e.target) && !e.target.closest('.window')) {
+        e.preventDefault();
+        const menu = document.getElementById('contextMenu');
+        menu.style.left = e.offsetX + 'px';
+        menu.style.top = e.offsetY + 'px';
+        menu.classList.add('active');
+    }
+});
+
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.context-menu')) {
+        document.getElementById('contextMenu')?.classList.remove('active');
+    }
+});
+
+// ============ INIT GAMES ============
+document.addEventListener('DOMContentLoaded', () => {
+    initMinesweeper();
+    showClippy();
+});
+</script>
+</body>
+</html>
